@@ -85,3 +85,13 @@ MIT for the application source code; personal logo, branding, and third-party fo
 - Use **Upload receipt** in the top action bar to scan a receipt first. The amount, merchant, date and purchase purpose are filled from that receipt; AI suggests the category and Needs/Wants. Review the draft, choose the payment method and save. No transaction is created automatically.
 - **Import records** accepts multiple XLSX files, bank PDFs and JPEG/PNG/WebP screenshots (up to 10 files, 30 bank pages/images per batch, PDF limit 25 MB). Select one bank account per batch. The browser renders PDFs with pinned PDF.js from jsDelivr; only rendered page images are sent to the existing AI Worker. Failed files/pages are reported; review duplicates, dates, amounts and transfers. Password-protected PDFs must be unlocked locally first.
 - The existing Worker v1.1 is sufficient; no change to Cloudflare or API credentials is needed. PDF.js requires network access on first use.
+
+## v0.8 mixed-account imports
+
+- In Finances → Import records, choose one source account for all PDF/image files or **Auto-detect accounts (mixed files)**. The latter asks Worker v1.2 for the source account for each transaction, not the recipient account. Ambiguous or missing accounts are left blank; select them in the review table before saving. Excel retains its recorded payment methods.
+- Update Cloudflare to Worker v1.2 as well as the GitHub site. Existing secrets, OAuth credentials, storage keys and records are unchanged.
+- Rate-limit failures with zero extracted rows are identified separately from unreadable files. This update does not remove Groq rate limits or add automatic retries.
+
+## v0.8.1 — Direct bank Excel imports
+
+Bank XLSX exports with a Transactions sheet and Date, Account, Description, Amount (PHP), and Flow Type (Editable) headers are parsed locally. Positive signed amounts are inflows and negative amounts are outflows. The Masterfile parser remains available. In auto mode the recorded account is used; a selected source account overrides bank XLSX, PDF and image records but not Masterfile payment methods. Transfers retain the signed account movement but are excluded from spending and income. Possible duplicates and uncertain transactions are unchecked by default; review before saving. Unclassified bank Excel expenses can be saved and classified later. No AI or Worker changes are required for direct Excel imports; mixed-account PDF/image detection still needs Worker v1.2. No source financial files or fonts are bundled.

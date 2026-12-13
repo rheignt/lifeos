@@ -1,4 +1,4 @@
-# LifeOS privacy notice — v0.7
+# LifeOS privacy notice — v0.8
 
 LifeOS is a local-first static web app. It does not operate a user account system, server database, analytics service or shared record storage. Optional AI requests use a separate authenticated Cloudflare Worker and Groq.
 
@@ -25,3 +25,11 @@ When explicitly requested and confirmed, AI reviews send aggregate financial/tim
 ## Bank PDFs and batch import (v0.7)
 
 The PDF renderer (PDF.js, version 6.5.438) is loaded from jsDelivr when needed, which receives ordinary network request metadata. PDF bytes are read by the browser; rendered page images and selected bank screenshots are sent to Cloudflare and Groq only after confirmation. Receipt-first scanning also sends the extracted merchant/item information to Groq for categorization. The app does not permanently save original statements or images. Review and redact before sharing. Files and pages are processed sequentially; partial failures are reported, and only user-approved transactions are stored locally.
+
+## Mixed-account detection (v0.8)
+
+When the user chooses automatic account detection, the AI is asked to identify each transaction’s source bank or wallet from visible account labels and branding, not account numbers or counterparty information. Unknown accounts are left blank for manual review. This uses the same approved image upload; the app does not connect to banks or retrieve credentials. Redact unnecessary identifying details.
+
+## v0.8.1 — Direct bank Excel imports
+
+Bank XLSX exports with a Transactions sheet and Date, Account, Description, Amount (PHP), and Flow Type (Editable) headers are parsed locally. Positive signed amounts are inflows and negative amounts are outflows. The Masterfile parser remains available. In auto mode the recorded account is used; a selected source account overrides bank XLSX, PDF and image records but not Masterfile payment methods. Transfers retain the signed account movement but are excluded from spending and income. Possible duplicates and uncertain transactions are unchecked by default; review before saving. Unclassified bank Excel expenses can be saved and classified later. No AI or Worker changes are required for direct Excel imports; mixed-account PDF/image detection still needs Worker v1.2. No source financial files or fonts are bundled.
