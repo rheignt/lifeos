@@ -1,0 +1,53 @@
+# LifeOS
+
+A local-first personal operating system for time and money. Built as a static single-page web app with vanilla HTML, CSS and JavaScript. Uses PHP (Philippine peso) and the Asia/Manila time zone. No account, API key, build process or backend is required for v0.3.
+
+## Features
+
+- Overview, daily/weekly/monthly/yearly analytics, time and finance goals, and rule-based insights (Upside, Downside, Next Steps).
+- Inflow/outflow logging, needs/wants, fixed and variable expense categories, payment methods, customizable recurring bills and savings funds.
+- Google Calendar ICS import, automatic completion, calendar/label/color mapping, title/description rules and manual corrections.
+- Local browser persistence, JSON backup/restore, and optional local font loading.
+
+## Run locally
+
+Open `index.html` in a modern browser. For reliable storage use a stable HTTP origin (e.g. `python -m http.server 8000` and visit `http://localhost:8000/`). Browser behavior for `file://` local storage varies. First-time visitors start with an empty workspace; optional sample data is in Settings. No real records are included in the repository.
+
+## Deploy to GitHub Pages
+
+1. Create a GitHub repository, e.g. `lifeos`.
+2. Upload the contents of this ZIP directly to the repository root (`index.html`, `README.md`, `LICENSE`, `PRIVACY.md`, `.gitignore`, `.nojekyll`).
+3. In the repository, open **Settings → Pages**.
+4. Under Build and deployment, select **Deploy from a branch**, choose `main` and `/(root)`, then save.
+5. Open the published URL once GitHub Pages reports deployment. Bookmark that URL and use the same browser profile to retain your data.
+
+No build tools or GitHub Actions workflow are required. Do not commit calendar exports, JSON backups, receipts, private spreadsheets, API keys or proprietary font files. `.gitignore` is an extra safeguard for Git CLI users, not a substitute for reviewing uploads made through the web interface.
+
+## Typography
+
+The UI uses Inter and Awesome Serif. The Awesome Serif font is not distributed with the repository. In **Settings → Typography**, select your own licensed `Awesome Serif VAR-VF.ttf` and optionally `Awesome Serif Italic VAR-VF.ttf`, then choose **Apply & save fonts locally**. The font will load in this browser and be remembered locally. If not provided, headings fall back to Georgia. Inter can be loaded from Google Fonts (default) or from a locally selected Inter file. Disable the Google Fonts request in Data & privacy if desired. Only publish font assets if your license explicitly allows web redistribution.
+
+## Calendar workflow
+
+1. In Google Calendar, open Settings → Import & export → Export. Extract the downloaded ZIP if needed.
+2. Open LifeOS → Time → Import .ics. Select the calendar files. Imported timed entries are assumed completed, including future entries. This is a deliberate user preference, not proof of actual activity. You can override individual statuses.
+3. If a color/calendar/label is available in the file, use **Calendar category rules** to map it to a LifeOS category. Quiz/Test, Internship and academic label variants are recognized; broad non-academic labels use title/description context. Exact-title corrections take priority. Google exports may omit colors or labels; unavailable metadata cannot be inferred reliably. No AI is involved.
+4. Re-export and reimport to refresh records. Keep the same filenames to identify the same calendar source. Matching event UIDs (and occurrence IDs) are updated; manual category and status overrides are retained. If importing a complete snapshot, leave replacement enabled to remove records missing from that same calendar file. Cleanup is conservatively skipped when a file has unsupported or skipped events; partial exports should have replacement disabled. Old v0.2 imports may require a fresh backup/reset/reimport if missing old source metadata prevents a clean refresh.
+
+ICS exports are snapshots, not live synchronization. The parser supports timed entries, common daily/weekly/monthly/yearly recurrence rules, explicit occurrence exceptions, EXDATE and RDATE. Recurrence expansion covers 2022 through one year ahead, and is limited to Manila/UTC and selected fixed-offset time zones; complex recurrence patterns and all-day events are skipped. Calendar import does not verify attendance. Overlapping time is deduplicated in overall hour totals; category totals may overlap.
+
+## Privacy and backup
+
+See [PRIVACY.md](PRIVACY.md). Personal records are automatically saved in localStorage for the current browser profile and origin. Other site visitors cannot retrieve those records through LifeOS. Local storage is not encrypted by the app, and anyone with access to your browser profile or malicious same-origin scripts may be able to read it. No account or cross-device sync is included. Export a JSON backup in Settings before changing browser/device/website or clearing storage. Backups contain private data and must not be uploaded publicly.
+
+## Upgrading from v0.2
+
+Export a JSON backup from v0.2 and restore it in v0.3 if using a different origin or browser. Same-origin records normally carry over. Existing imported Scheduled entries are migrated to Completed unless a recorded override exists. Reimport the calendar for the new metadata and classification rules. Font choices are device-local and not included in JSON backups.
+
+## Roadmap
+
+Live Google Calendar OAuth synchronization, receipt OCR/AI, cloud storage, advanced AI reports. None of those integrations are active in v0.3.
+
+## License
+
+MIT for the application source code; personal logo, branding, and third-party fonts are excluded. See [LICENSE](LICENSE). The project owner should review the license before publishing.
