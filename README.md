@@ -54,13 +54,13 @@ See [PRIVACY.md](PRIVACY.md). Personal records are automatically saved in localS
 
 Export a JSON backup from v0.2 and restore it in v0.4 if using a different origin or browser. Same-origin records normally carry over. Existing imported Scheduled entries are migrated to Completed unless a recorded override exists. Reimport the calendar for the new metadata and classification rules. Font choices are device-local and not included in JSON backups.
 
-## Optional AI (v0.6)
+## Optional AI (v0.7)
 
 On the published site, go to Settings → LifeOS AI → Unlock AI. Enter your private `LIFEOS_ACCESS_TOKEN` configured in the Worker (not the Groq API key). Unlock runs a fictional expense classification as a connection test. The token is held in memory only; re-enter it after a reload. Lock AI to discard the token and current review. Never share or commit either secret.
 
 - Insights → Generate AI review sends only selected-period aggregate statistics. Reports are temporary and do not replace deterministic totals.
 - Time → Smart calendar classification sends titles and label/color metadata in batches of 25, automatically applies validated categories, and preserves manual corrections. Use the optional automatic classification setting if desired.
-- Outflow → choose receipt image → Scan receipt with AI → Use extracted details. Review the amount, date, merchant, and line items. One receipt is one expense; item details are saved locally only if accepted and saved. PDF scanning is not supported. Use Suggest expense category to request a category and needs/wants suggestion.
+- Outflow → choose receipt image → Scan receipt with AI → Use extracted details. Review the amount, date, merchant, and line items. One receipt is one expense; item details are saved locally only if accepted and saved. Receipt scanning supports JPEG, PNG and WebP; PDF bank statements are supported separately. Use Suggest expense category to request a category and needs/wants suggestion.
 
 The frontend points to `https://lifeos-ai.rheign-teodoro628.workers.dev/api/ai`. The separately deployed Worker checks the private bearer token and allowed browser origin, limits requests, and calls Groq with its server-side API key. The free tier may rate-limit requests. AI processing is manual by default. Optional automatic contextual calendar classification runs only for the selected period after a successful sync while AI is unlocked, after an explicit opt-in. See PRIVACY.md before enabling AI.
 
@@ -79,3 +79,9 @@ MIT for the application source code; personal logo, branding, and third-party fo
 - Bank screenshot extraction and bulk AI expense classification require Worker v1.1 (separate download). Crop/redact sensitive details. Potential transfers and ambiguous rows are excluded. Verify amounts, dates, descriptions, direction and categories before saving.
 - Upgrade the public static website by replacing the files at the repository root, then replace Cloudflare Worker code with Worker v1.1. Existing secrets and Google OAuth client remain unchanged.
 - Insights shows up to three evidence-backed items per section; AI review is a concise narrative.
+
+## v0.7 upgrade
+
+- Use **Upload receipt** in the top action bar to scan a receipt first. The amount, merchant, date and purchase purpose are filled from that receipt; AI suggests the category and Needs/Wants. Review the draft, choose the payment method and save. No transaction is created automatically.
+- **Import records** accepts multiple XLSX files, bank PDFs and JPEG/PNG/WebP screenshots (up to 10 files, 30 bank pages/images per batch, PDF limit 25 MB). Select one bank account per batch. The browser renders PDFs with pinned PDF.js from jsDelivr; only rendered page images are sent to the existing AI Worker. Failed files/pages are reported; review duplicates, dates, amounts and transfers. Password-protected PDFs must be unlocked locally first.
+- The existing Worker v1.1 is sufficient; no change to Cloudflare or API credentials is needed. PDF.js requires network access on first use.

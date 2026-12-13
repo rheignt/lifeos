@@ -1,4 +1,4 @@
-# LifeOS privacy notice — v0.6
+# LifeOS privacy notice — v0.7
 
 LifeOS is a local-first static web app. It does not operate a user account system, server database, analytics service or shared record storage. Optional AI requests use a separate authenticated Cloudflare Worker and Groq.
 
@@ -21,3 +21,7 @@ Settings → Data & privacy provides JSON export, restore and reset. Reset clear
 AI is locked by default. Unlocking sends a fictional test transaction to Cloudflare and Groq. The private Worker access token is held only in page memory and sent over HTTPS in an authorization header to the Worker; it is not written to localStorage or backups. The Groq API key is stored as a Cloudflare secret and not returned to the browser. Do not share either credential. Lock AI or close/reload the page to discard the browser token.
 
 When explicitly requested and confirmed, AI reviews send aggregate financial/time figures and categories, calendar categorization sends selected event titles, colors and labels, expense categorization sends the entered description and available categories, receipt scanning sends a resized receipt photo, bank screenshot import sends a resized transaction screenshot, and bulk expense classification sends selected transaction descriptions and amounts. Remove sensitive details before sending. Cloudflare and Groq process these requests under their own terms and data policies; local storage does not guarantee remote processing is private or zero-retention. With explicit opt-in, automatic calendar classification may run after successful Google sync for the selected period while the site is open and AI is unlocked. No AI runs while the site is closed. AI output may be inaccurate; verify before accepting or saving. The original receipt image is not permanently stored by LifeOS. Reports are held in memory; accepted category changes and receipt details become local records. Never store secrets or personal exports in the public GitHub repository.
+
+## Bank PDFs and batch import (v0.7)
+
+The PDF renderer (PDF.js, version 6.5.438) is loaded from jsDelivr when needed, which receives ordinary network request metadata. PDF bytes are read by the browser; rendered page images and selected bank screenshots are sent to Cloudflare and Groq only after confirmation. Receipt-first scanning also sends the extracted merchant/item information to Groq for categorization. The app does not permanently save original statements or images. Review and redact before sharing. Files and pages are processed sequentially; partial failures are reported, and only user-approved transactions are stored locally.
