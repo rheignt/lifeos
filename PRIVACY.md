@@ -33,3 +33,5 @@ When the user chooses automatic account detection, the AI is asked to identify e
 ## v0.8.1 — Direct bank Excel imports
 
 Bank XLSX exports with a Transactions sheet and Date, Account, Description, Amount (PHP), and Flow Type (Editable) headers are parsed locally. Positive signed amounts are inflows and negative amounts are outflows. The Masterfile parser remains available. In auto mode the recorded account is used; a selected source account overrides bank XLSX, PDF and image records but not Masterfile payment methods. Transfers retain the signed account movement but are excluded from spending and income. Possible duplicates and uncertain transactions are unchecked by default; review before saving. Unclassified bank Excel expenses can be saved and classified later. No AI or Worker changes are required for direct Excel imports; mixed-account PDF/image detection still needs Worker v1.2. No source financial files or fonts are bundled.
+
+Incomplete imported transaction drafts are saved locally with other workspace data, included in backups, and can be discarded in Finances → Needs review. They are excluded from calculations until posted.
