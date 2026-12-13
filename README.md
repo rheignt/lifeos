@@ -1,6 +1,6 @@
 # LifeOS
 
-A local-first personal operating system for time and money. Built as a static single-page web app with vanilla HTML, CSS and JavaScript. Uses PHP (Philippine peso) and the Asia/Manila time zone. No account, API key, build process or backend is required for v0.4.
+A local-first personal operating system for time and money. Built as a static single-page web app with vanilla HTML, CSS and JavaScript. Uses PHP (Philippine peso) and the Asia/Manila time zone. The core app requires no account, API key, build process or backend. Optional AI uses an authenticated Cloudflare Worker.
 
 ## Features
 
@@ -54,9 +54,19 @@ See [PRIVACY.md](PRIVACY.md). Personal records are automatically saved in localS
 
 Export a JSON backup from v0.2 and restore it in v0.4 if using a different origin or browser. Same-origin records normally carry over. Existing imported Scheduled entries are migrated to Completed unless a recorded override exists. Reimport the calendar for the new metadata and classification rules. Font choices are device-local and not included in JSON backups.
 
+## Optional AI (v0.5)
+
+On the published site, go to Settings → LifeOS AI → Unlock AI. Enter your private `LIFEOS_ACCESS_TOKEN` configured in the Worker (not the Groq API key). Unlock runs a fictional expense classification as a connection test. The token is held in memory only; re-enter it after a reload. Lock AI to discard the token and current review. Never share or commit either secret.
+
+- Insights → Generate AI review sends only selected-period aggregate statistics. Reports are temporary and do not replace deterministic totals.
+- Time → AI calendar classification sends up to 30 uncategorized entries (titles, calendar names, colors, labels) per explicit request. Approve suggestions before they become persistent category overrides. Existing manual rules are respected.
+- Outflow → choose receipt image → Scan receipt with AI → Use extracted details. Review the amount, date, merchant, and line items. One receipt is one expense; item details are saved locally only if accepted and saved. PDF scanning is not supported. Use Suggest expense category to request a category and needs/wants suggestion.
+
+The frontend points to `https://lifeos-ai.rheign-teodoro628.workers.dev/api/ai`. The separately deployed Worker checks the private bearer token and allowed browser origin, limits requests, and calls Groq with its server-side API key. The free tier may rate-limit requests. No AI processing occurs automatically. See PRIVACY.md before enabling AI.
+
 ## Roadmap
 
-Receipt OCR/AI, cloud storage and advanced AI reports remain pending.
+Cross-device storage and advanced multi-period conversational analysis remain pending.
 
 ## License
 
