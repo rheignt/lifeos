@@ -25,7 +25,7 @@ No build tools or GitHub Actions workflow are required. Do not commit calendar e
 
 ## Typography
 
-The UI uses Inter and Awesome Serif. The Awesome Serif font is not distributed with the repository. In **Settings → Typography**, select your own licensed `AwesomeSerif-Regular.otf` or `Awesome Serif VAR-VF.ttf` and optionally `Awesome Serif Italic VAR-VF.ttf`, then choose **Apply & save fonts locally**. The font will load in this browser and be remembered locally. If not provided, headings fall back to Georgia. Inter can be loaded from Google Fonts (default) or from a locally selected Inter file. Disable the Google Fonts request in Data & privacy if desired. Only publish font assets if your license explicitly allows web redistribution.
+The UI uses Inter and Awesome Serif. The CSS checks installed fonts by their full/PostScript names, then looks for `fonts/AwesomeSerif-Regular.otf` and `fonts/AwesomeSerif-BoldRegular.otf`. On macOS, install your existing licensed regular and bold files using Font Book and reopen the site; the CSS can load them locally without uploading files to the public repository. The Awesome Serif font is not distributed with the repository. In **Settings → Typography**, select your own licensed `AwesomeSerif-Regular.otf` or `Awesome Serif VAR-VF.ttf` and optionally `Awesome Serif Italic VAR-VF.ttf`, then choose **Apply & save fonts locally**. The font will load in this browser and be remembered locally. If not provided, headings fall back to Georgia. Inter can be loaded from Google Fonts (default) or from a locally selected Inter file. Disable the Google Fonts request in Data & privacy if desired. Only publish font assets if your license explicitly allows web redistribution.
 
 ## Google Calendar API (v0.4)
 
@@ -54,15 +54,15 @@ See [PRIVACY.md](PRIVACY.md). Personal records are automatically saved in localS
 
 Export a JSON backup from v0.2 and restore it in v0.4 if using a different origin or browser. Same-origin records normally carry over. Existing imported Scheduled entries are migrated to Completed unless a recorded override exists. Reimport the calendar for the new metadata and classification rules. Font choices are device-local and not included in JSON backups.
 
-## Optional AI (v0.5)
+## Optional AI (v0.6)
 
 On the published site, go to Settings → LifeOS AI → Unlock AI. Enter your private `LIFEOS_ACCESS_TOKEN` configured in the Worker (not the Groq API key). Unlock runs a fictional expense classification as a connection test. The token is held in memory only; re-enter it after a reload. Lock AI to discard the token and current review. Never share or commit either secret.
 
 - Insights → Generate AI review sends only selected-period aggregate statistics. Reports are temporary and do not replace deterministic totals.
-- Time → AI calendar classification sends up to 30 uncategorized entries (titles, calendar names, colors, labels) per explicit request. Approve suggestions before they become persistent category overrides. Existing manual rules are respected.
+- Time → Smart calendar classification sends titles and label/color metadata in batches of 25, automatically applies validated categories, and preserves manual corrections. Use the optional automatic classification setting if desired.
 - Outflow → choose receipt image → Scan receipt with AI → Use extracted details. Review the amount, date, merchant, and line items. One receipt is one expense; item details are saved locally only if accepted and saved. PDF scanning is not supported. Use Suggest expense category to request a category and needs/wants suggestion.
 
-The frontend points to `https://lifeos-ai.rheign-teodoro628.workers.dev/api/ai`. The separately deployed Worker checks the private bearer token and allowed browser origin, limits requests, and calls Groq with its server-side API key. The free tier may rate-limit requests. No AI processing occurs automatically. See PRIVACY.md before enabling AI.
+The frontend points to `https://lifeos-ai.rheign-teodoro628.workers.dev/api/ai`. The separately deployed Worker checks the private bearer token and allowed browser origin, limits requests, and calls Groq with its server-side API key. The free tier may rate-limit requests. AI processing is manual by default. Optional automatic contextual calendar classification runs only for the selected period after a successful sync while AI is unlocked, after an explicit opt-in. See PRIVACY.md before enabling AI.
 
 ## Roadmap
 
@@ -71,3 +71,11 @@ Cross-device storage and advanced multi-period conversational analysis remain pe
 ## License
 
 MIT for the application source code; personal logo, branding, and third-party fonts are excluded. See [LICENSE](LICENSE). The project owner should review the license before publishing.
+
+## v0.6 upgrade
+
+- Google Calendar custom event labels: retrieve calendar labelProperties.eventLabels and list events with eventLabelVersion=1; map named labels first, with legacy event color fallback. Sync again to retrieve labels. Manual category edits are preserved.
+- Finances → Import records: supported numbered Budget Masterfile sheets with Date, Identification, Amount, MoP and Specifics expense columns; data is parsed in the browser. Historical inflow summary cells lack reliable transaction/account details and are excluded. Older layouts may not match. Review rows, fill blank classifications or accounts, and check duplicates before saving. No private spreadsheet is included.
+- Bank screenshot extraction and bulk AI expense classification require Worker v1.1 (separate download). Crop/redact sensitive details. Potential transfers and ambiguous rows are excluded. Verify amounts, dates, descriptions, direction and categories before saving.
+- Upgrade the public static website by replacing the files at the repository root, then replace Cloudflare Worker code with Worker v1.1. Existing secrets and Google OAuth client remain unchanged.
+- Insights shows up to three evidence-backed items per section; AI review is a concise narrative.
