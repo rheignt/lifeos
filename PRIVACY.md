@@ -1,4 +1,4 @@
-# LifeOS privacy notice — v0.3
+# LifeOS privacy notice — v0.4
 
 LifeOS is a local-first static web app. It does not operate a user account system, server database, analytics service or AI API in this version.
 
@@ -10,10 +10,10 @@ Records persist across ordinary tab closures and browser restarts on the same br
 
 ## Network requests
 
-The app does not transmit your transactions, calendar records, goals or uploaded file contents. By default it may request the Inter font stylesheet and font from Google Fonts; these requests may disclose ordinary connection information such as your IP address. Disable online Inter in Settings → Data & privacy, or use a locally selected Inter font. The web host may process ordinary HTTP requests and hosting logs independently of LifeOS.
+LifeOS does not transmit stored transactions, goals or uploaded file contents. When you choose Connect Google Calendar, the browser loads Google Identity Services and requests read-only authorization. It sends requests directly to Google Calendar and retrieves selected calendar records; it does not send these records to a LifeOS server or AI provider. Google receives authorization and API requests in accordance with its policies. Access tokens are held in memory and discarded on reload or expiry, and can be revoked via Disconnect. Imported records remain in local storage until removed or reset. By default it may request the Inter font stylesheet and font from Google Fonts; these requests may disclose ordinary connection information such as your IP address. Disable online Inter in Settings → Data & privacy, or use a locally selected Inter font. The web host may process ordinary HTTP requests and hosting logs independently of LifeOS.
 
 ## Control and deletion
 
-Settings → Data & privacy provides JSON export, restore and reset. Reset clears workspace records and settings; Settings → Typography → Clear local fonts removes separately stored font data. To remove all site data, use browser site settings. JSON backups are unencrypted personal files; keep them private. No automated data sharing or cloud sync is enabled.
+Settings → Data & privacy provides JSON export, restore and reset. Reset clears workspace records and settings; Settings → Typography → Clear local fonts removes separately stored font data. To remove all site data, use browser site settings. JSON backups are unencrypted personal files; keep them private. Calendar refresh is optional and operates only while the application is open and authorized. No cross-device data sync or AI sharing is enabled.
 
 Future online integrations will require separate disclosure, authorization and secure credential handling. Never store secrets or personal exports in the public GitHub repository.

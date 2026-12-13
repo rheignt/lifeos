@@ -1,6 +1,6 @@
 # LifeOS
 
-A local-first personal operating system for time and money. Built as a static single-page web app with vanilla HTML, CSS and JavaScript. Uses PHP (Philippine peso) and the Asia/Manila time zone. No account, API key, build process or backend is required for v0.3.
+A local-first personal operating system for time and money. Built as a static single-page web app with vanilla HTML, CSS and JavaScript. Uses PHP (Philippine peso) and the Asia/Manila time zone. No account, API key, build process or backend is required for v0.4.
 
 ## Features
 
@@ -25,7 +25,17 @@ No build tools or GitHub Actions workflow are required. Do not commit calendar e
 
 ## Typography
 
-The UI uses Inter and Awesome Serif. The Awesome Serif font is not distributed with the repository. In **Settings → Typography**, select your own licensed `Awesome Serif VAR-VF.ttf` and optionally `Awesome Serif Italic VAR-VF.ttf`, then choose **Apply & save fonts locally**. The font will load in this browser and be remembered locally. If not provided, headings fall back to Georgia. Inter can be loaded from Google Fonts (default) or from a locally selected Inter file. Disable the Google Fonts request in Data & privacy if desired. Only publish font assets if your license explicitly allows web redistribution.
+The UI uses Inter and Awesome Serif. The Awesome Serif font is not distributed with the repository. In **Settings → Typography**, select your own licensed `AwesomeSerif-Regular.otf` or `Awesome Serif VAR-VF.ttf` and optionally `Awesome Serif Italic VAR-VF.ttf`, then choose **Apply & save fonts locally**. The font will load in this browser and be remembered locally. If not provided, headings fall back to Georgia. Inter can be loaded from Google Fonts (default) or from a locally selected Inter file. Disable the Google Fonts request in Data & privacy if desired. Only publish font assets if your license explicitly allows web redistribution.
+
+## Google Calendar API (v0.4)
+
+The deployed LifeOS instance at `https://rheignt.github.io/lifeos/` is configured with its public Google OAuth web client ID. No client secret, refresh token or AI API key is included. The app requests only `calendar.readonly` with Google Identity Services. A different deployment needs its own authorized JavaScript origin and OAuth client ID (edit `GOOGLE_CLIENT_ID` and the origin check in `googleConnect`).
+
+1. In Time, open Google Calendar sync and click Connect Google Calendar. The first click may load Google Identity Services; click again when ready.
+2. Sign in with the Google account holding your calendar (UP Mail for the project owner). Grant read-only access. The account must be an authorized test user while OAuth is in Testing, and its Workspace administrator must permit access.
+3. Choose calendars and click Save & sync. Timed events from January 2022 through one year ahead are fetched, including recurring instances. All-day events are excluded. Event IDs and calendar IDs identify API records; matching ICS records are reconciled by UID and exact start where possible. Unmatched historical ICS records remain; review them for duplicates.
+4. Use Calendar category rules to map actual event colors or calendar names. Google Calendar color IDs do not necessarily include your custom display labels. Saved category and status overrides survive refreshes.
+5. Sync now refreshes selected calendars, including deleted events in the covered period. Automatic refresh runs every five minutes while the tab is visible and the access token is valid. Tokens are held in memory only; reconnect after reloading or expiry. Disconnect revokes the current token and retains local records. Unselected calendars' existing records remain locally. No background synchronization while closed.
 
 ## Calendar workflow
 
@@ -40,13 +50,13 @@ ICS exports are snapshots, not live synchronization. The parser supports timed e
 
 See [PRIVACY.md](PRIVACY.md). Personal records are automatically saved in localStorage for the current browser profile and origin. Other site visitors cannot retrieve those records through LifeOS. Local storage is not encrypted by the app, and anyone with access to your browser profile or malicious same-origin scripts may be able to read it. No account or cross-device sync is included. Export a JSON backup in Settings before changing browser/device/website or clearing storage. Backups contain private data and must not be uploaded publicly.
 
-## Upgrading from v0.2
+## Upgrading from earlier versions
 
-Export a JSON backup from v0.2 and restore it in v0.3 if using a different origin or browser. Same-origin records normally carry over. Existing imported Scheduled entries are migrated to Completed unless a recorded override exists. Reimport the calendar for the new metadata and classification rules. Font choices are device-local and not included in JSON backups.
+Export a JSON backup from v0.2 and restore it in v0.4 if using a different origin or browser. Same-origin records normally carry over. Existing imported Scheduled entries are migrated to Completed unless a recorded override exists. Reimport the calendar for the new metadata and classification rules. Font choices are device-local and not included in JSON backups.
 
 ## Roadmap
 
-Live Google Calendar OAuth synchronization, receipt OCR/AI, cloud storage, advanced AI reports. None of those integrations are active in v0.3.
+Receipt OCR/AI, cloud storage and advanced AI reports remain pending.
 
 ## License
 
